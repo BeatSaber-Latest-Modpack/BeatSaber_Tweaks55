@@ -1,4 +1,4 @@
-﻿using BeatGames.Analytics;
+using BeatGames.Analytics;
 using HarmonyLib;
 using OSCE.Analytics;
 using System;
@@ -17,7 +17,7 @@ namespace Tweaks55.HarmonyPatches {
 			analyticsManager.SetSystemMode(AnalyticsSystemModeEnum.DISABLED);
 		}
 
-		static MethodBase TargetMethod() => Resolver.GetFirstContructor(nameof(AnalyticsEventsDispatcher), "BeatGames.Analytics");
+		static MethodBase TargetMethod() => AccessTools.FirstConstructor(typeof(AnalyticsEventsDispatcher), c => !c.IsStatic);
 		static Exception Cleanup(Exception ex) => Plugin.PatchFailed(ex);
 	}
 }

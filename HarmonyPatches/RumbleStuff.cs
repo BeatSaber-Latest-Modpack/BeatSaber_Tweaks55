@@ -1,5 +1,5 @@
-﻿using HarmonyLib;
-using Libraries.HM.HMLib.VR;
+using HarmonyLib;
+using BeatSaber.Haptics;
 using System;
 using System.Reflection;
 using Tweaks55.Util;

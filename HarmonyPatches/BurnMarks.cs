@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System;
 using System.Reflection;
 using Tweaks55.Util;
@@ -16,7 +16,7 @@ namespace Tweaks55.HarmonyPatches {
 			return false;
 		}
 
-		static MethodBase TargetMethod() => Resolver.GetMethod(nameof(SaberBurnMarkArea), nameof(SaberBurnMarkArea.OnEnable));
+		static MethodBase TargetMethod() => Resolver.GetMethod(nameof(SaberBurnMarkArea), nameof(SaberBurnMarkArea.LateUpdate));
 		static Exception Cleanup(Exception ex) => Plugin.PatchFailed(ex);
 	}
 }

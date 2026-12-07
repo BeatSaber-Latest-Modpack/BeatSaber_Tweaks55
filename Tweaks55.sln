@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.35326.199
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tweaks55", "Tweaks55.csproj", "{6F5A7676-79BF-40B3-915D-69471BDBA287}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6F5A7676-79BF-40B3-915D-69471BDBA287}.Debug|x64.ActiveCfg = Debug|x64
+		{6F5A7676-79BF-40B3-915D-69471BDBA287}.Debug|x64.Build.0 = Debug|x64
+		{6F5A7676-79BF-40B3-915D-69471BDBA287}.Release|x64.ActiveCfg = Release|x64
+		{6F5A7676-79BF-40B3-915D-69471BDBA287}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {073E3541-B9DA-4116-90FE-26E50578A566}
+	EndGlobalSection
+EndGlobal
