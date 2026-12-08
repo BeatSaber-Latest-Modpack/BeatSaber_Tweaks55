@@ -1,5 +1,7 @@
 ﻿
 using IPA.Config.Stores;
+using IPA.Utilities;
+using IPA.Utilities.Async;
 using System;
 using System.Runtime.CompilerServices;
 using Tweaks55.HarmonyPatches;
@@ -67,22 +69,13 @@ namespace Tweaks55 {
 			if(bombColor == Color.black)
 				bombColor = BombColor.defaultColor;
 
-			try {
-				MenuLightColor.SetColor(menuLightColor);
-			} catch(Exception ex) {
-				Plugin.Log.Warn(string.Format("MenuLightColor.SetColor failed: {0}", ex));
-			}
-
-			try {
-				StaticlightsToggle.Setup(staticLightsToggle);
-			} catch(Exception ex) {
-				Plugin.Log.Warn(string.Format("StaticlightsToggle.Setup failed: {0}", ex));
-			}
-
-			try {
-				GlobalParticles.SetEnabledState(!disableGlobalParticles);
-			} catch(Exception ex) {
-				Plugin.Log.Warn(string.Format("GlobalParticles.SetEnabledState failed: {0}", ex));
+			// ApplyValues runs from BSIPA's loading thread (config load in Init / OnEnable) and from the
+			// config file watcher thread. The tweaks below touch Unity objects / APIs, which are main-thread only,
+			// so marshal them to the main thread when needed. Everything after this only sets plain fields.
+			if(UnityGame.OnMainThread) {
+				ApplyUnityValues();
+			} else {
+				UnityMainThreadTaskScheduler.Factory.StartNew(ApplyUnityValues);
 			}
 
 			WallOutline.realBorderColor = wallBorderColor;
@@ -103,6 +96,29 @@ namespace Tweaks55 {
 
 				ArcRumble.preset._duration = Math.Min(0.05f, ArcRumble.DURATION_NORMAL * rumbleArcsStrength);
 				ArcRumble.preset._strength = ArcRumble.STRENGTH_NORMAL * Math.Min(1, rumbleArcsStrength * 1.2f);
+			}
+		}
+
+		void ApplyUnityValues() {
+			if(!Plugin.enabled)
+				return;
+
+			try {
+				MenuLightColor.SetColor(menuLightColor);
+			} catch(Exception ex) {
+				Plugin.Log.Warn(string.Format("MenuLightColor.SetColor failed: {0}", ex));
+			}
+
+			try {
+				StaticlightsToggle.Setup(staticLightsToggle);
+			} catch(Exception ex) {
+				Plugin.Log.Warn(string.Format("StaticlightsToggle.Setup failed: {0}", ex));
+			}
+
+			try {
+				GlobalParticles.SetEnabledState(!disableGlobalParticles);
+			} catch(Exception ex) {
+				Plugin.Log.Warn(string.Format("GlobalParticles.SetEnabledState failed: {0}", ex));
 			}
 		}
 
