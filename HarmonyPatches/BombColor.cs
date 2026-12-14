@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using IPA.Utilities;
 using System;
 using System.Reflection;
 using Tweaks55.Util;
@@ -12,30 +11,26 @@ namespace Tweaks55.HarmonyPatches {
 
 		static readonly int _SimpleColor = Shader.PropertyToID("_SimpleColor");
 
-		static readonly FieldAccessor<ConditionalMaterialSwitcher, Material>.Accessor BombNoteController_material0
-			= FieldAccessor<ConditionalMaterialSwitcher, Material>.GetAccessor("_material0");
-
-		static readonly FieldAccessor<ConditionalMaterialSwitcher, Material>.Accessor BombNoteController_material1
-			= FieldAccessor<ConditionalMaterialSwitcher, Material>.GetAccessor("_material1");
-
-		static Color? basegameBombaColor0 = null;
-		static Color? basegameBombaColor1 = null;
+		static Color? basegameBombColor = null;
 
 		[HarmonyPriority(int.MaxValue)]
-		static void Postfix(BombNoteController ____bombNotePrefab) {
-			var cms = ____bombNotePrefab
-				.GetComponentInChildren<ConditionalMaterialSwitcher>();
+		static void Prefix(BombNoteController ____bombNotePrefab) {
+			var material = ____bombNotePrefab.GetComponentInChildren<Renderer>(true)?.sharedMaterial;
 
-			if(cms == null)
+			if(material == null)
 				return;
-
-			basegameBombaColor0 ??= BombNoteController_material0(ref cms)?.GetColor(_SimpleColor);
-			basegameBombaColor1 ??= BombNoteController_material1(ref cms)?.GetColor(_SimpleColor);
 
 			var isDefaultColor = Config.Instance.bombColor == defaultColor;
 
-			BombNoteController_material0(ref cms)?.SetColor(_SimpleColor, isDefaultColor ? (basegameBombaColor0 ?? default) : Config.Instance.bombColor);
-			BombNoteController_material1(ref cms)?.SetColor(_SimpleColor, isDefaultColor ? (basegameBombaColor1 ?? default) : Config.Instance.bombColor);
+			if(isDefaultColor && basegameBombColor == null)
+				return;
+
+			basegameBombColor ??= material.GetColor(_SimpleColor);
+
+			material.SetColor(_SimpleColor, isDefaultColor ? basegameBombColor.Value : Config.Instance.bombColor);
+
+			if(isDefaultColor)
+				basegameBombColor = null;
 		}
 
 		static MethodBase TargetMethod() => Resolver.GetMethod(nameof(BeatmapObjectsInstaller), "InstallBindings");
