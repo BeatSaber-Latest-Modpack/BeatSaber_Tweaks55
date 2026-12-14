@@ -61,12 +61,13 @@ namespace Tweaks55.HarmonyPatches {
 		static GameObject[] visualWrappersOriginal = null;
 
 		[HarmonyPriority(int.MaxValue)]
-		static void Postfix(ObstacleController ____obstaclePrefab) {
+		static void Prefix(ObstacleController ____obstaclePrefab) {
 			if(visualWrappersOriginal != null) {
 				if(Config.Instance.transparentWalls)
 					return;
 
 				ObstacleController_visualWrappers(ref ____obstaclePrefab) = visualWrappersOriginal;
+				visualWrappersOriginal[0].SetActive(true);
 				visualWrappersOriginal = null;
 				return;
 			}
@@ -74,10 +75,12 @@ namespace Tweaks55.HarmonyPatches {
 			if(!Config.Instance.transparentWalls)
 				return;
 
-			visualWrappersOriginal = ObstacleController_visualWrappers(ref ____obstaclePrefab);
+			var visualWrappers = ObstacleController_visualWrappers(ref ____obstaclePrefab);
 
-			if(visualWrappersOriginal.Length != 2)
+			if(visualWrappers.Length != 2)
 				return;
+
+			visualWrappersOriginal = visualWrappers;
 
 			ObstacleController_visualWrappers(ref ____obstaclePrefab) = new[] { visualWrappersOriginal[1] };
 
